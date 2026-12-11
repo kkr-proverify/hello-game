@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #050811;
-      --panel: rgba(10, 16, 32, 0.78);
-      --border: rgba(148, 163, 184, 0.2);
+      --panel: rgba(10, 16, 32, 0.82);
+      --border: rgba(148, 163, 184, 0.22);
       --text: #e2e8f0;
       --muted: #94a3b8;
       --dev: #38bdf8;
@@ -48,7 +48,7 @@
     .hud-top-left {
       top: 16px;
       left: 16px;
-      max-width: 340px;
+      max-width: 360px;
       background: var(--panel);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -65,7 +65,7 @@
     }
 
     .hud-top-left p {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
       line-height: 1.45;
       margin-bottom: 10px;
@@ -75,7 +75,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px 10px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
+      margin-bottom: 10px;
     }
 
     .legend-item {
@@ -92,10 +93,29 @@
       flex-shrink: 0;
     }
 
+    .inspector-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+    }
+
+    .inspector-title {
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+
+    .inspector-desc {
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
     .hud-top-right {
       top: 16px;
       right: 16px;
-      width: 280px;
+      width: 295px;
       background: var(--panel);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -108,7 +128,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .metric {
@@ -119,27 +139,27 @@
     }
 
     .metric-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
     }
 
     .metric-value {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
 
     .ratchet-bar-wrap {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .ratchet-bar-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       margin-bottom: 4px;
     }
@@ -158,6 +178,14 @@
       transition: width 0.35s ease;
     }
 
+    .section-subtitle {
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
     .form-factors {
       display: flex;
       flex-direction: column;
@@ -169,10 +197,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
-      padding: 4px 8px;
+      font-size: 0.73rem;
+      padding: 5px 8px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid transparent;
+    }
+
+    .ff-row.champion {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.08);
     }
 
     .ff-score {
@@ -181,10 +215,10 @@
     }
 
     .log-box {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--muted);
-      line-height: 1.4;
-      max-height: 86px;
+      line-height: 1.45;
+      max-height: 92px;
       overflow: hidden;
       border-top: 1px solid var(--border);
       padding-top: 8px;
@@ -218,7 +252,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       padding: 6px 12px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
@@ -245,15 +279,37 @@
     .stage-tag {
       position: absolute;
       transform: translate(-50%, -50%);
-      background: rgba(5, 8, 17, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: #e2e8f0;
+      background: rgba(5, 8, 17, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 8px;
+      padding: 4px 9px;
+      text-align: center;
       white-space: nowrap;
+    }
+
+    .stage-tag .st-title {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .stage-tag .st-sub {
+      font-size: 0.62rem;
+      color: #94a3b8;
+    }
+
+    .app-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(10, 16, 32, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     @media (max-width: 780px) {
@@ -273,15 +329,21 @@
   <div class="hud hud-top-left">
     <h1>AI-Native App Evolution &amp; UAT Ratchet</h1>
     <p>
-      Developers, users &amp; stakeholders stream requirements into coding agents that triage them into a UAT simulator. Proposed app form factors are scored against the simulator, ratcheting up the quality bar each generation.
+      Participants stream needs into coding agents, which triage them into UAT simulations and morph candidate app forms until they clear the rising quality ratchet.
     </p>
     <div class="legend">
-      <div class="legend-item"><span class="dot" style="background: var(--dev)"></span>Developers</div>
-      <div class="legend-item"><span class="dot" style="background: var(--user)"></span>Users</div>
-      <div class="legend-item"><span class="dot" style="background: var(--other)"></span>Stakeholders</div>
+      <div class="legend-item"><span class="dot" style="background: var(--dev)"></span>Developers (Specs)</div>
+      <div class="legend-item"><span class="dot" style="background: var(--user)"></span>Users (Needs)</div>
+      <div class="legend-item"><span class="dot" style="background: var(--other)"></span>PM / Ops / Sec</div>
       <div class="legend-item"><span class="dot" style="background: var(--agent)"></span>Coding Agents</div>
       <div class="legend-item"><span class="dot" style="background: var(--uat)"></span>UAT Simulator</div>
       <div class="legend-item"><span class="dot" style="background: var(--ratchet)"></span>Ratchet Helix</div>
+    </div>
+    <div class="inspector-card" id="inspector-card">
+      <div class="inspector-title" id="inspector-title">Hover any 3D element to inspect</div>
+      <div class="inspector-desc" id="inspector-desc">
+        Watch apps morph from raw prototypes into Web, Mobile, CLI, Spatial, or API Mesh forms as they pass UAT probes.
+      </div>
     </div>
   </div>
 
@@ -307,6 +369,7 @@
       </div>
     </div>
 
+    <div class="section-subtitle">App Form Factors (Live UAT Scores)</div>
     <div class="form-factors" id="form-factors-list"></div>
     <div class="log-box" id="event-log"></div>
   </div>
@@ -314,6 +377,7 @@
   <div class="hud hud-bottom">
     <button id="btn-play" class="active">Pause</button>
     <button id="btn-burst">Inject Req Burst</button>
+    <button id="btn-mutate">Mutate Forms</button>
     <button id="btn-speed">Speed: 1x</button>
     <button id="btn-orbit" class="active">Auto-Orbit</button>
     <button data-cam="overview" class="cam-btn active">Overview</button>
@@ -337,13 +401,15 @@
 
     const container = document.getElementById("canvas-container");
     const labelsLayer = document.getElementById("stage-labels");
+    const inspectorTitleEl = document.getElementById("inspector-title");
+    const inspectorDescEl = document.getElementById("inspector-desc");
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050811);
-    scene.fog = new THREE.FogExp2(0x050811, 0.016);
+    scene.fog = new THREE.FogExp2(0x050811, 0.015);
 
     const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
-    camera.position.set(0, 12, 27);
+    camera.position.set(0, 12.5, 28);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -356,33 +422,37 @@
     controls.target.set(0, 1.5, 0);
 
     // Lighting
-    scene.add(new THREE.AmbientLight(0x94a3b8, 0.7));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    scene.add(new THREE.AmbientLight(0x94a3b8, 0.78));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(12, 22, 14);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x38bdf8, 2.2, 40);
+    const rimLight = new THREE.PointLight(0x38bdf8, 2.2, 42);
     rimLight.position.set(-14, 6, -6);
     scene.add(rimLight);
 
-    const uatLight = new THREE.PointLight(0xf472b6, 2.5, 35);
-    uatLight.position.set(2, 5, 0);
+    const uatLight = new THREE.PointLight(0xf472b6, 2.6, 36);
+    uatLight.position.set(2.2, 5, 0);
     scene.add(uatLight);
 
-    // Subtle spatial grid
-    const grid = new THREE.GridHelper(48, 48, 0x1e293b, 0x0f172a);
-    grid.position.y = -3.5;
+    const grid = new THREE.GridHelper(52, 52, 0x1e293b, 0x0f172a);
+    grid.position.y = -3.6;
     scene.add(grid);
 
-    // Zone Positions
     const POS = {
-      intake: new THREE.Vector3(-12, 0.5, 0),
+      intake: new THREE.Vector3(-12.5, 0.6, 0),
       triage: new THREE.Vector3(-5.2, 1.0, 0),
-      uat: new THREE.Vector3(2.2, 1.2, 0),
-      ratchet: new THREE.Vector3(10.5, 0.5, 0),
+      uat: new THREE.Vector3(2.4, 1.2, 0),
+      ratchet: new THREE.Vector3(11.0, 0.5, 0),
     };
 
-    // Helper: create glowing node
+    const inspectables = [];
+    function tagInspectable(obj, title, desc) {
+      obj.userData.inspectTitle = title;
+      obj.userData.inspectDesc = desc;
+      inspectables.push(obj);
+    }
+
     function createNode(radius, color, emissiveIntensity = 0.7) {
       const geo = new THREE.IcosahedronGeometry(radius, 2);
       const mat = new THREE.MeshStandardMaterial({
@@ -395,113 +465,145 @@
       return new THREE.Mesh(geo, mat);
     }
 
-    // Helper: create curved guide tube
     function createGuideCurve(from, to, arcHeight = 2.0, color = 0x334155) {
       const mid = from.clone().lerp(to, 0.5);
       mid.y += arcHeight;
       const curve = new THREE.QuadraticBezierCurve3(from, mid, to);
-      const pts = curve.getPoints(36);
+      const pts = curve.getPoints(40);
       const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.35 });
+      const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.36 });
       scene.add(new THREE.Line(geo, mat));
       return curve;
     }
 
-    // 1. PARTICIPANTS RING (Developers, Users, Stakeholders)
+    // 1. PARTICIPANTS RING
     const participantGroup = new THREE.Group();
     participantGroup.position.copy(POS.intake);
     scene.add(participantGroup);
 
     const participantSpecs = [
-      { role: "Dev", color: 0x38bdf8, angle: 0.0, y: 1.6 },
-      { role: "Dev", color: 0x38bdf8, angle: 0.85, y: -0.9 },
-      { role: "User", color: 0xfbbf24, angle: 1.9, y: 1.2 },
-      { role: "User", color: 0xfbbf24, angle: 2.8, y: -1.1 },
-      { role: "User", color: 0xfbbf24, angle: 3.7, y: 0.5 },
-      { role: "Ops/PM", color: 0xc084fc, angle: 4.7, y: 1.4 },
-      { role: "Security", color: 0xc084fc, angle: 5.5, y: -0.6 },
+      { role: "Developer", reqType: "API & architecture spec", color: 0x38bdf8, angle: 0.0, y: 1.7 },
+      { role: "Developer", reqType: "Performance constraint", color: 0x38bdf8, angle: 0.9, y: -0.9 },
+      { role: "End User", reqType: "Workflow friction report", color: 0xfbbf24, angle: 1.85, y: 1.3 },
+      { role: "End User", reqType: "Mobile UX request", color: 0xfbbf24, angle: 2.75, y: -1.1 },
+      { role: "End User", reqType: "Accessibility need", color: 0xfbbf24, angle: 3.65, y: 0.5 },
+      { role: "PM / Ops", reqType: "SLA & telemetry goal", color: 0xc084fc, angle: 4.65, y: 1.5 },
+      { role: "Security", reqType: "Auth & compliance rule", color: 0xc084fc, angle: 5.5, y: -0.6 },
     ];
 
     const participantNodes = participantSpecs.map((spec) => {
       const mesh = createNode(0.42, spec.color, 0.8);
-      const r = 3.2;
+      const r = 3.3;
       mesh.position.set(Math.cos(spec.angle) * r, spec.y, Math.sin(spec.angle) * r);
       participantGroup.add(mesh);
+      tagInspectable(
+        mesh,
+        `${spec.role} Participant`,
+        `Continuously contributes "${spec.reqType}" signals into the AI triage pipeline.`
+      );
       return { mesh, spec };
     });
 
-    // Intake ring torus
     const intakeRing = new THREE.Mesh(
-      new THREE.TorusGeometry(3.2, 0.04, 12, 64),
+      new THREE.TorusGeometry(3.3, 0.04, 12, 64),
       new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.55 })
     );
     intakeRing.rotation.x = Math.PI / 2;
     participantGroup.add(intakeRing);
 
-    // 2. CODING AGENTS (Triage + Form-Factor Proposers)
+    // 2. CODING AGENTS (Triage + Form-Factor Synthesizers)
     const triageHub = createNode(0.95, 0x34d399, 0.65);
     triageHub.position.copy(POS.triage);
     scene.add(triageHub);
+    tagInspectable(
+      triageHub,
+      "Coding Agent Triage Hub",
+      "Clusters raw requirements from devs, users, and stakeholders into structured UAT acceptance scenarios."
+    );
 
     const triageRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.55, 0.05, 16, 48),
+      new THREE.TorusGeometry(1.58, 0.05, 16, 48),
       new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.5 })
     );
     triageRing.position.copy(POS.triage);
     scene.add(triageRing);
 
-    // Proposer Agent satellites orbiting Triage Hub
     const proposerAgents = [];
     for (let i = 0; i < 3; i++) {
       const agent = createNode(0.36, 0x10b981, 0.9);
       scene.add(agent);
+      tagInspectable(
+        agent,
+        `Synthesizer Agent #${i + 1}`,
+        "Generates and mutates candidate app form factors (Web, Mobile, CLI, Spatial, API) to test in UAT."
+      );
       proposerAgents.push({ mesh: agent, phase: (i * Math.PI * 2) / 3 });
     }
 
-    // 3. UAT SIMULATION ENVIRONMENT
+    // 3. UAT SIMULATION ARENA (with orbiting Scenario Nodes + Laser Probes)
     const uatGroup = new THREE.Group();
     uatGroup.position.copy(POS.uat);
     scene.add(uatGroup);
 
     const uatShell = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(3.1, 1),
+      new THREE.IcosahedronGeometry(3.25, 1),
       new THREE.MeshStandardMaterial({
         color: 0xf472b6,
         emissive: 0xf472b6,
         emissiveIntensity: 0.25,
         wireframe: true,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.52,
       })
     );
     uatGroup.add(uatShell);
+    tagInspectable(
+      uatShell,
+      "UAT Simulation Environment",
+      "Stress-tests each morphing app form against live acceptance scenarios, scoring usability, latency, and coverage."
+    );
 
     const uatCoreRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.3, 0.05, 12, 64),
+      new THREE.TorusGeometry(2.4, 0.05, 12, 64),
       new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.45 })
     );
     uatCoreRing.rotation.x = Math.PI / 2.4;
     uatGroup.add(uatCoreRing);
+
+    // Scenario probe nodes around UAT Arena
+    const uatProbeNodes = [];
+    const probeBeams = [];
+    for (let i = 0; i < 4; i++) {
+      const angle = (i * Math.PI) / 2;
+      const probe = createNode(0.22, 0xf472b6, 1.0);
+      probe.position.set(Math.cos(angle) * 2.9, (i % 2 === 0 ? 1 : -1) * 1.1, Math.sin(angle) * 2.9);
+      uatGroup.add(probe);
+      uatProbeNodes.push(probe);
+
+      const beamGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+      const beamMat = new THREE.LineBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.0 });
+      const beam = new THREE.Line(beamGeo, beamMat);
+      scene.add(beam);
+      probeBeams.push(beam);
+    }
 
     // 4. ORGANIC EVOLUTION & RATCHET HELIX
     const ratchetGroup = new THREE.Group();
     ratchetGroup.position.copy(POS.ratchet);
     scene.add(ratchetGroup);
 
-    // Ratchet central column
     const ratchetColumn = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.18, 0.18, 9.5, 24),
+      new THREE.CylinderGeometry(0.18, 0.18, 9.6, 24),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.2 })
     );
     ratchetColumn.position.y = 1.2;
     ratchetGroup.add(ratchetColumn);
 
-    // Ascending Ratchet Rings (generations)
     const ratchetDisks = [];
     const maxDisks = 10;
     for (let i = 0; i < maxDisks; i++) {
       const disk = new THREE.Mesh(
-        new THREE.TorusGeometry(1.15 - i * 0.04, 0.08, 12, 32),
+        new THREE.TorusGeometry(1.2 - i * 0.04, 0.08, 12, 32),
         new THREE.MeshStandardMaterial({
           color: 0x3b82f6,
           emissive: 0x3b82f6,
@@ -513,20 +615,24 @@
       disk.rotation.x = Math.PI / 2;
       disk.position.y = -2.8 + i * 0.9;
       ratchetGroup.add(disk);
+      tagInspectable(
+        disk,
+        `Generation ${i + 1} Ratchet Lock`,
+        `Locks in the UAT quality baseline for Gen ${i + 1}. Future app forms cannot regress below this bar.`
+      );
       ratchetDisks.push(disk);
     }
 
-    // Ratchet Pawl / Indicator Ring
     const ratchetCursor = new THREE.Mesh(
-      new THREE.TorusGeometry(1.45, 0.09, 16, 48),
+      new THREE.TorusGeometry(1.5, 0.09, 16, 48),
       new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xfbbf24, emissiveIntensity: 0.9 })
     );
     ratchetCursor.rotation.x = Math.PI / 2;
     ratchetCursor.position.y = -2.8;
     ratchetGroup.add(ratchetCursor);
 
-    // Guide curves connecting stages
-    const curveIntakeToTriage = createGuideCurve(POS.intake, POS.triage, 1.4, 0x38bdf8);
+    // Guide curves
+    createGuideCurve(POS.intake, POS.triage, 1.4, 0x38bdf8);
     const curveTriageToUAT = createGuideCurve(POS.triage, POS.uat, 1.8, 0x34d399);
     const curveUATToRatchet = createGuideCurve(POS.uat, POS.ratchet, 1.6, 0xf472b6);
     const curveFeedbackLoop = createGuideCurve(
@@ -536,12 +642,82 @@
       0x60a5fa
     );
 
-    // Simulation State
+    // DISTINCT COMPOSITE APP FORM FACTORS (so apps visibly change form!)
+    function buildAppFormMesh(typeIndex, color) {
+      const group = new THREE.Group();
+      const mainMat = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.55,
+        roughness: 0.25,
+        metalness: 0.5,
+      });
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: 0xf8fafc,
+        emissive: color,
+        emissiveIntensity: 0.35,
+        roughness: 0.2,
+      });
+
+      if (typeIndex === 0) {
+        // Web App: Browser frame + top bar + content cards
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.78, 0.08), mainMat);
+        const topBar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.14, 0.1), accentMat);
+        topBar.position.set(0, 0.29, 0.02);
+        const card1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.1), accentMat);
+        card1.position.set(-0.27, -0.08, 0.02);
+        const card2 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.1), accentMat);
+        card2.position.set(0.27, -0.08, 0.02);
+        group.add(frame, topBar, card1, card2);
+      } else if (typeIndex === 1) {
+        // Mobile App: Sleek phone chassis + screen + home pill
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.96, 0.09), mainMat);
+        const screen = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.76, 0.1), accentMat);
+        screen.position.set(0, 0.02, 0.01);
+        const pill = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 0.11), mainMat);
+        pill.position.set(0, -0.4, 0.01);
+        group.add(body, screen, pill);
+      } else if (typeIndex === 2) {
+        // CLI / Agent: Terminal cube + prompt bars
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.62, 0.42), mainMat);
+        const bar1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.07, 0.45), accentMat);
+        bar1.position.set(-0.08, 0.12, 0.01);
+        const bar2 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.07, 0.45), accentMat);
+        bar2.position.set(-0.14, -0.06, 0.01);
+        group.add(box, bar1, bar2);
+      } else if (typeIndex === 3) {
+        // Spatial / 3D App: Holographic core + orbiting UI rings
+        const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.34), mainMat);
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.04, 10, 32), accentMat);
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.04, 10, 32), mainMat);
+        ring2.rotation.x = Math.PI / 2;
+        group.add(core, ring1, ring2);
+      } else {
+        // API / Service Mesh: 3 interconnected nodes
+        const n1 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), mainMat);
+        const n2 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), accentMat);
+        const n3 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), mainMat);
+        n1.position.set(0, 0.25, 0);
+        n2.position.set(-0.32, -0.22, 0.12);
+        n3.position.set(0.32, -0.22, -0.12);
+        group.add(n1, n2, n3);
+      }
+      return group;
+    }
+
+    function disposeGroup(group) {
+      group.traverse((child) => {
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) child.material.dispose();
+      });
+    }
+
     const formFactorDefs = [
-      { name: "Web App", color: 0x38bdf8, geo: () => new THREE.BoxGeometry(0.95, 0.65, 0.08), score: 68 },
-      { name: "Mobile App", color: 0xa78bfa, geo: () => new THREE.BoxGeometry(0.45, 0.85, 0.08), score: 71 },
-      { name: "CLI / Agent", color: 0x34d399, geo: () => new THREE.OctahedronGeometry(0.48), score: 66 },
-      { name: "Spatial / 3D", color: 0xfbbf24, geo: () => new THREE.TorusKnotGeometry(0.32, 0.1, 48, 8), score: 63 },
+      { id: 0, name: "Web App", color: 0x38bdf8, score: 68 },
+      { id: 1, name: "Mobile App", color: 0xa78bfa, score: 71 },
+      { id: 2, name: "CLI / Agent", color: 0x34d399, score: 66 },
+      { id: 3, name: "Spatial / 3D", color: 0xfbbf24, score: 63 },
+      { id: 4, name: "API Mesh", color: 0xfb7185, score: 65 },
     ];
 
     let state = {
@@ -551,11 +727,38 @@
       generation: 1,
       uatScenarios: 12,
       threshold: 65,
+      championIdx: 1,
       packets: [],
       candidates: [],
-      pulses: [],
       logs: [],
     };
+
+    // Champion Specimen perched on the Ratchet Tower
+    let championGroup = buildAppFormMesh(state.championIdx, formFactorDefs[state.championIdx].color);
+    championGroup.position.set(POS.ratchet.x, -1.7, 0);
+    championGroup.scale.setScalar(1.25);
+    scene.add(championGroup);
+    tagInspectable(
+      championGroup,
+      "Current Ratchet Champion",
+      "The highest-scoring app form factor locked in at the current UAT threshold."
+    );
+
+    function setChampionForm(typeIdx) {
+      scene.remove(championGroup);
+      disposeGroup(championGroup);
+      state.championIdx = typeIdx;
+      championGroup = buildAppFormMesh(typeIdx, formFactorDefs[typeIdx].color);
+      const targetIdx = Math.min(maxDisks - 1, state.generation - 1);
+      championGroup.position.set(POS.ratchet.x, -2.8 + targetIdx * 0.9 + 1.05, 0);
+      championGroup.scale.setScalar(1.25);
+      scene.add(championGroup);
+      tagInspectable(
+        championGroup,
+        `Ratchet Champion: ${formFactorDefs[typeIdx].name}`,
+        `Locked in at Gen ${state.generation} (${state.threshold}% UAT bar).`
+      );
+    }
 
     // UI Elements
     const genValEl = document.getElementById("gen-val");
@@ -580,8 +783,12 @@
       ffListEl.innerHTML = formFactorDefs
         .map((ff) => {
           const passed = ff.score >= state.threshold;
+          const isChamp = ff.id === state.championIdx;
           const color = passed ? "#34d399" : "#94a3b8";
-          return `<div class="ff-row"><span>${ff.name}</span><span class="ff-score" style="color:${color}">${ff.score}%</span></div>`;
+          return `<div class="ff-row ${isChamp ? "champion" : ""}">
+            <span>${ff.name}${isChamp ? " ★" : ""}</span>
+            <span class="ff-score" style="color:${color}">${ff.score}%</span>
+          </div>`;
         })
         .join("");
 
@@ -592,9 +799,9 @@
       });
       const targetIdx = Math.min(maxDisks - 1, state.generation - 1);
       ratchetCursor.position.y = -2.8 + targetIdx * 0.9;
+      championGroup.position.y = -2.8 + targetIdx * 0.9 + 1.05;
     }
 
-    // Spawn requirement packet from a participant -> Triage
     function spawnRequirementPacket() {
       const pick = participantNodes[Math.floor(Math.random() * participantNodes.length)];
       const start = pick.mesh.getWorldPosition(new THREE.Vector3());
@@ -604,6 +811,7 @@
       state.packets.push({
         type: "req",
         role: pick.spec.role,
+        reqType: pick.spec.reqType,
         mesh,
         start,
         end: POS.triage.clone(),
@@ -612,13 +820,13 @@
       });
     }
 
-    // Spawn UAT scenario packet from Triage -> UAT Arena
-    function spawnUATScenarioPacket(role) {
+    function spawnUATScenarioPacket(role, reqType) {
       const mesh = createNode(0.15, 0xf472b6, 1.0);
       scene.add(mesh);
       state.packets.push({
         type: "uat_scenario",
         role,
+        reqType,
         mesh,
         curve: curveTriageToUAT,
         t: 0,
@@ -626,32 +834,49 @@
       });
     }
 
-    // Spawn a proposed App Form Factor into the UAT Arena
     function spawnFormFactorCandidate() {
-      const idx = Math.floor(Math.random() * formFactorDefs.length);
-      const def = formFactorDefs[idx];
-      const mat = new THREE.MeshStandardMaterial({
-        color: def.color,
-        emissive: def.color,
-        emissiveIntensity: 0.65,
-        roughness: 0.2,
-        metalness: 0.5,
-      });
-      const mesh = new THREE.Mesh(def.geo(), mat);
+      const def = formFactorDefs[Math.floor(Math.random() * formFactorDefs.length)];
+      const mesh = buildAppFormMesh(def.id, def.color);
       mesh.position.copy(POS.triage);
+      mesh.scale.setScalar(0.55);
       scene.add(mesh);
+
+      const tagEl = document.createElement("div");
+      tagEl.className = "app-tag";
+      tagEl.textContent = `${def.name} • ${def.score}%`;
+      labelsLayer.appendChild(tagEl);
 
       state.candidates.push({
         def,
         mesh,
+        tagEl,
         phase: "to_uat",
         t: 0,
         evalTime: 0,
+        mutated: false,
         orbitAngle: Math.random() * Math.PI * 2,
       });
     }
 
-    // Spawn feedback loop packet from Ratchet -> Triage
+    function mutateCandidateForm(cand) {
+      const otherDefs = formFactorDefs.filter((d) => d.id !== cand.def.id);
+      const nextDef = otherDefs[Math.floor(Math.random() * otherDefs.length)];
+      const oldPos = cand.mesh.position.clone();
+      const oldRot = cand.mesh.rotation.clone();
+      scene.remove(cand.mesh);
+      disposeGroup(cand.mesh);
+
+      cand.def = nextDef;
+      cand.mesh = buildAppFormMesh(nextDef.id, nextDef.color);
+      cand.mesh.position.copy(oldPos);
+      cand.mesh.rotation.copy(oldRot);
+      cand.mesh.scale.setScalar(1.35);
+      scene.add(cand.mesh);
+      cand.mutated = true;
+      cand.tagEl.textContent = `Morphed -> ${nextDef.name}`;
+      addLog(`[Morph] Agent reshaped app into ${nextDef.name}`);
+    }
+
     function spawnFeedbackPacket() {
       const mesh = createNode(0.14, 0x60a5fa, 1.1);
       scene.add(mesh);
@@ -664,43 +889,68 @@
       });
     }
 
-    // Stage Labels projected to 2D
+    // Stage Labels
     const stageLabelData = [
-      { text: "1. Participants & Reqs", pos: new THREE.Vector3(-12, 4.4, 0) },
-      { text: "2. Coding Agents (Triage)", pos: new THREE.Vector3(-5.2, 3.6, 0) },
-      { text: "3. UAT Simulator Arena", pos: new THREE.Vector3(2.2, 4.8, 0) },
-      { text: "4. Evolution Ratchet", pos: new THREE.Vector3(10.5, 5.2, 0) },
+      { title: "1. Participants & Reqs", sub: "Devs, Users & Stakeholders", pos: new THREE.Vector3(-12.5, 4.7, 0) },
+      { title: "2. Coding Agents", sub: "Triage + Form Synthesis", pos: new THREE.Vector3(-5.2, 3.8, 0) },
+      { title: "3. UAT Simulator Arena", sub: "Live Scenario Scoring", pos: new THREE.Vector3(2.4, 5.0, 0) },
+      { title: "4. Evolution Ratchet", sub: "Locks Rising Quality Bar", pos: new THREE.Vector3(11.0, 5.4, 0) },
     ];
 
     const labelEls = stageLabelData.map((item) => {
       const el = document.createElement("div");
       el.className = "stage-tag";
-      el.textContent = item.text;
+      el.innerHTML = `<div class="st-title">${item.title}</div><div class="st-sub">${item.sub}</div>`;
       labelsLayer.appendChild(el);
       return { el, pos: item.pos };
     });
 
-    function updateStageLabels() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      for (const item of labelEls) {
-        const projected = item.pos.clone().project(camera);
-        if (projected.z > 1) {
-          item.el.style.display = "none";
-        } else {
-          item.el.style.display = "block";
-          item.el.style.left = `${(projected.x * 0.5 + 0.5) * w}px`;
-          item.el.style.top = `${(-projected.y * 0.5 + 0.5) * h}px`;
-        }
+    function projectToScreen(vec3, el, yOffset = 0) {
+      const projected = vec3.clone().project(camera);
+      if (projected.z > 1) {
+        el.style.display = "none";
+      } else {
+        el.style.display = "block";
+        el.style.left = `${(projected.x * 0.5 + 0.5) * window.innerWidth}px`;
+        el.style.top = `${(-projected.y * 0.5 + 0.5) * window.innerHeight + yOffset}px`;
       }
     }
 
+    function updateLabels() {
+      for (const item of labelEls) {
+        projectToScreen(item.pos, item.el);
+      }
+      for (const c of state.candidates) {
+        const anchor = c.mesh.position.clone();
+        anchor.y += 0.95;
+        projectToScreen(anchor, c.tagEl);
+      }
+    }
+
+    // Hover Raycasting for Inspector
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    window.addEventListener("pointermove", (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(inspectables, true);
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData.inspectTitle) obj = obj.parent;
+        if (obj && obj.userData.inspectTitle) {
+          inspectorTitleEl.textContent = obj.userData.inspectTitle;
+          inspectorDescEl.textContent = obj.userData.inspectDesc;
+        }
+      }
+    });
+
     // Camera Presets
     const camPresets = {
-      overview: { pos: new THREE.Vector3(0, 12, 27), target: new THREE.Vector3(0, 1.5, 0) },
+      overview: { pos: new THREE.Vector3(0, 12.5, 28), target: new THREE.Vector3(0, 1.5, 0) },
       intake: { pos: new THREE.Vector3(-14, 6, 13), target: POS.intake.clone() },
-      uat: { pos: new THREE.Vector3(2.2, 5.5, 11.5), target: POS.uat.clone() },
-      ratchet: { pos: new THREE.Vector3(12, 6, 12), target: new THREE.Vector3(10.5, 1.5, 0) },
+      uat: { pos: new THREE.Vector3(2.4, 5.5, 11.5), target: POS.uat.clone() },
+      ratchet: { pos: new THREE.Vector3(12.5, 6, 12.5), target: new THREE.Vector3(11.0, 1.5, 0) },
     };
 
     let camTransition = null;
@@ -719,7 +969,6 @@
       });
     });
 
-    // Controls
     const btnPlay = document.getElementById("btn-play");
     btnPlay.addEventListener("click", () => {
       state.running = !state.running;
@@ -731,6 +980,11 @@
       for (let i = 0; i < 6; i++) spawnRequirementPacket();
       spawnFormFactorCandidate();
       addLog("[Burst] Injected 6 stakeholder requirements");
+    });
+
+    document.getElementById("btn-mutate").addEventListener("click", () => {
+      if (state.candidates.length === 0) spawnFormFactorCandidate();
+      state.candidates.forEach((c) => mutateCandidateForm(c));
     });
 
     const btnSpeed = document.getElementById("btn-speed");
@@ -748,7 +1002,7 @@
       btnOrbit.classList.toggle("active", state.autoOrbit);
     });
 
-    // Initial seed
+    // Seed
     addLog("[Init] UAT Ratchet initialized at Gen 1 (65%)");
     refreshHUD();
     spawnRequirementPacket();
@@ -763,13 +1017,13 @@
       const rawDt = Math.min(clock.getDelta(), 0.05);
       const dt = state.running ? rawDt * state.speed : 0;
 
-      // Ambient rotations
       participantGroup.rotation.y += dt * 0.22;
       triageRing.rotation.x += dt * 0.9;
       triageRing.rotation.y += dt * 0.6;
       uatShell.rotation.y -= dt * 0.25;
       uatShell.rotation.x += dt * 0.12;
       uatCoreRing.rotation.z += dt * 0.55;
+      championGroup.rotation.y += dt * 0.9;
 
       proposerAgents.forEach((ag, i) => {
         ag.phase += dt * (1.2 + i * 0.2);
@@ -780,6 +1034,9 @@
         );
       });
 
+      // Reset UAT probe beams by default
+      probeBeams.forEach((b) => { b.material.opacity = 0; });
+
       if (state.running) {
         reqTimer += dt;
         candTimer += dt;
@@ -788,12 +1045,11 @@
           reqTimer = 0;
           spawnRequirementPacket();
         }
-        if (candTimer > 2.2 && state.candidates.length < 4) {
+        if (candTimer > 2.0 && state.candidates.length < 3) {
           candTimer = 0;
           spawnFormFactorCandidate();
         }
 
-        // Update packets
         for (let i = state.packets.length - 1; i >= 0; i--) {
           const p = state.packets[i];
           p.t += dt * p.speed;
@@ -804,12 +1060,12 @@
             state.packets.splice(i, 1);
 
             if (p.type === "req") {
-              spawnUATScenarioPacket(p.role);
+              spawnUATScenarioPacket(p.role, p.reqType);
             } else if (p.type === "uat_scenario") {
               state.uatScenarios += 1;
               uatCountEl.textContent = String(state.uatScenarios);
-              if (Math.random() < 0.3) {
-                addLog(`[Triage] ${p.role} req -> UAT Scenario #${state.uatScenarios}`);
+              if (Math.random() < 0.28) {
+                addLog(`[Triage] ${p.role}: ${p.reqType} -> UAT #${state.uatScenarios}`);
               }
             }
             continue;
@@ -824,9 +1080,13 @@
           }
         }
 
-        // Update Form-Factor Candidates
+        // Update Morphing App Candidates
+        let activeEvalTarget = null;
         for (let i = state.candidates.length - 1; i >= 0; i--) {
           const c = state.candidates[i];
+          // Smoothly relax scale back toward 1.0
+          c.mesh.scale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 4));
+
           if (c.phase === "to_uat") {
             c.t += dt * 0.55;
             c.mesh.position.copy(curveTriageToUAT.getPoint(Math.min(1, c.t)));
@@ -837,19 +1097,25 @@
             }
           } else if (c.phase === "evaluating") {
             c.evalTime += dt;
-            c.orbitAngle += dt * 2.4;
+            c.orbitAngle += dt * 2.1;
             c.mesh.position.set(
-              POS.uat.x + Math.cos(c.orbitAngle) * 1.4,
+              POS.uat.x + Math.cos(c.orbitAngle) * 1.35,
               POS.uat.y + Math.sin(c.evalTime * 3) * 0.55,
-              Math.sin(c.orbitAngle) * 1.4
+              Math.sin(c.orbitAngle) * 1.35
             );
-            c.mesh.rotation.x += dt * 1.8;
-            c.mesh.rotation.y += dt * 2.2;
+            c.mesh.rotation.x += dt * 1.2;
+            c.mesh.rotation.y += dt * 2.0;
+            activeEvalTarget = c.mesh.position;
 
-            if (c.evalTime > 2.4) {
-              // Score against current UAT threshold
-              const delta = Math.floor(Math.random() * 11) - 3; // -3 to +7
+            // Mid-evaluation form mutation if struggling or exploring
+            if (!c.mutated && c.evalTime > 1.2 && Math.random() < 0.04) {
+              mutateCandidateForm(c);
+            }
+
+            if (c.evalTime > 2.7) {
+              const delta = Math.floor(Math.random() * 11) - 3;
               c.def.score = Math.max(45, Math.min(99, c.def.score + delta));
+              c.tagEl.textContent = `${c.def.name} • ${c.def.score}%`;
 
               if (c.def.score >= state.threshold) {
                 c.phase = "to_ratchet";
@@ -858,8 +1124,8 @@
               } else {
                 addLog(`[UAT Prune] ${c.def.name} scored ${c.def.score}% (< ${state.threshold}%)`);
                 scene.remove(c.mesh);
-                c.mesh.geometry.dispose();
-                c.mesh.material.dispose();
+                disposeGroup(c.mesh);
+                c.tagEl.remove();
                 state.candidates.splice(i, 1);
                 refreshHUD();
               }
@@ -869,24 +1135,33 @@
             c.mesh.position.copy(curveUATToRatchet.getPoint(Math.min(1, c.t)));
             c.mesh.rotation.y += dt * 3.0;
             if (c.t >= 1) {
-              // Ratchet up!
               if (c.def.score > state.threshold) {
                 state.generation += 1;
                 state.threshold = Math.min(96, state.threshold + 3);
-                addLog(`[Ratchet +1] Gen ${state.generation} locked! New bar: ${state.threshold}%`);
+                setChampionForm(c.def.id);
+                addLog(`[Ratchet +1] Gen ${state.generation} (${c.def.name}) -> Bar: ${state.threshold}%`);
                 spawnFeedbackPacket();
               }
               refreshHUD();
               scene.remove(c.mesh);
-              c.mesh.geometry.dispose();
-              c.mesh.material.dispose();
+              disposeGroup(c.mesh);
+              c.tagEl.remove();
               state.candidates.splice(i, 1);
             }
           }
         }
+
+        // Aim UAT laser probes at active candidate inside arena
+        if (activeEvalTarget) {
+          uatProbeNodes.forEach((probe, idx) => {
+            const worldStart = probe.getWorldPosition(new THREE.Vector3());
+            const beam = probeBeams[idx];
+            beam.geometry.setFromPoints([worldStart, activeEvalTarget]);
+            beam.material.opacity = 0.45 + Math.sin(clock.elapsedTime * 12 + idx) * 0.25;
+          });
+        }
       }
 
-      // Smooth camera transition
       if (camTransition) {
         camTransition.progress += rawDt * 2.4;
         const alpha = Math.min(1, camTransition.progress);
@@ -896,14 +1171,14 @@
           camTransition = null;
         }
       } else if (state.autoOrbit) {
-        const angle = rawDt * 0.12;
+        const angle = rawDt * 0.11;
         const offset = camera.position.clone().sub(controls.target);
         offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
         camera.position.copy(controls.target).add(offset);
       }
 
       controls.update();
-      updateStageLabels();
+      updateLabels();
       renderer.render(scene, camera);
     }
 
